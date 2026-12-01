@@ -167,7 +167,7 @@
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://dashboard.rabbitpay.ai"
+      "href": "https://dashboard.rabbitpay.ai/rabbitpay-admin"
     },
     "links": [
       {
