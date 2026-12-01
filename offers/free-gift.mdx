@@ -1,0 +1,80 @@
+---
+title: "Free gift campaigns"
+sidebarTitle: "Free gift"
+description: "Give shoppers a free product when their cart reaches a value or contains specific products."
+icon: "gift"
+---
+
+A free gift campaign adds a free product to the order when the shopper qualifies. Use it to raise the cart value ("Free gift above ₹999") or to reward prepaid orders.
+
+<Frame>
+  <img src="/images/dashboard/free-gift-list.jpg" alt="RabbitPay dashboard with Free Gift selected in the sidebar and the New campaign button highlighted" />
+</Frame>
+
+## Create a campaign
+
+<Steps>
+  <Step title="Open Free Gift">
+    In the left sidebar, click **Free Gift**, then click **New campaign**.
+  </Step>
+  <Step title="Name and schedule it">
+    Enter a **Campaign name**, for example "Diwali free gift". Set **Starts** and **Ends** if the campaign runs for a fixed period. Leave **Starts** blank to begin right away, and **Ends** blank to run until you turn it off.
+  </Step>
+  <Step title="Choose the trigger">
+    Under **Trigger type**, pick one:
+
+    | Trigger | The shopper qualifies when |
+    | --- | --- |
+    | **Cart value reaches an amount** | The cart total reaches the amount you set |
+    | **Buys specific products** | The cart has the products you pick |
+    | **Buys from collections** | The cart has products from the collections you pick |
+  </Step>
+  <Step title="Add tiers and gifts">
+    In **Tiers and gifts**, set the **Minimum cart value (₹)** or **Minimum quantity**, choose the **Gift variants**, and set **Units of each gift**. Click **Add tier** to add more levels. You can have up to 10 tiers.
+  </Step>
+  <Step title="Choose payment methods">
+    Under **Payment methods**, tick who gets the gift: **Prepaid**, **Cash on delivery**, **Partial prepaid**. All three are on by default.
+  </Step>
+  <Step title="Save">
+    Turn on the switch in the **Campaign** card when you want it to run, then click **Save**. The campaign appears in the list with an **Enabled** switch.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/dashboard/free-gift-new-campaign.jpg" alt="New campaign form with the Campaign name and Trigger type fields highlighted" />
+</Frame>
+
+## Settings explained
+
+| Setting | What it does |
+| --- | --- |
+| **Priority** | Decides which campaign applies first when more than one matches. |
+| **When several tiers are reached** | **Give only the highest tier's gifts** (default) or **Give gifts from every tier reached**. |
+| **Banner text (optional)** | A short message shown with the gift, up to 120 characters. |
+| **Combine with other discounts** | Whether the gift can be used together with **Product discounts**, **Order discounts** and **Shipping discounts**. All are on by default. |
+
+<Note>
+  The cart value used for tiers does not include the free gifts themselves.
+</Note>
+
+## Prepaid-only gifts
+
+If you tick only **Prepaid**, shoppers see the gift as a **Prepaid Exclusive Gift**. This is a simple way to move Cash on Delivery buyers to online payment.
+
+## Where shoppers get the gift
+
+The gift is applied inside RabbitPay checkout for the payment methods you chose. Campaigns that include **Prepaid** and show **Synced to Shopify** in the list also apply in Shopify's own checkout.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The gift is not being added">
+    Check that the campaign is **Enabled**, that today is between the **Starts** and **Ends** dates, and that the shopper chose a payment method you ticked. Then check that the cart reaches the tier amount without counting the gift.
+  </Accordion>
+  <Accordion title="The shopper got only one gift but reached two tiers">
+    **When several tiers are reached** is set to **Give only the highest tier's gifts**. Change it to **Give gifts from every tier reached** if you want both.
+  </Accordion>
+  <Accordion title="The gift does not combine with a discount code">
+    Open the campaign and check **Combine with other discounts**. Turn on the discount type you want to allow.
+  </Accordion>
+</AccordionGroup>

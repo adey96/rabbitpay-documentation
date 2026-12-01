@@ -1,0 +1,62 @@
+---
+title: "Address settings"
+description: "Control saved-address prefill, address selection, email and address search in Customization → Address."
+icon: "location-dot"
+---
+
+The **Address** tab in **Customization** controls how shoppers enter their delivery address.
+
+## Open the Address tab
+
+1. In the left sidebar, click **Customization**.
+2. Click the **Address** tab.
+3. Make your changes and save.
+
+<Frame>
+  <img src="/images/dashboard/customization-address.jpg" alt="Customization Address tab with the Prefill customers saved addresses option highlighted" />
+</Frame>
+
+## Settings explained
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Prefill customers' saved addresses** | Returning shoppers see their saved address already filled in. They can still edit it. | On |
+| **Always ask customers to choose an address** | Shows the address selection step even when a saved address exists. | Off |
+| **Make email mandatory** | Shoppers must enter an email address. | Off |
+| **Address entry screen** | **Search address (recommended)** lets shoppers search for their address. **Enter address manually** shows a plain form. | Search |
+
+<Tip>
+  Keep **Prefill customers' saved addresses** on. It is the main reason returning shoppers finish checkout faster.
+</Tip>
+
+## Address search (Ola Maps)
+
+Address search uses your own Ola Maps account. Ola Maps gives 100,000 free calls per API every month.
+
+<Steps>
+  <Step title="Get your Ola Maps credentials">
+    Create an Ola Maps account and copy your **Client ID** and **Client Secret**.
+  </Step>
+  <Step title="Enter them in RabbitPay">
+    In **Address search (Ola Maps)**, paste the **Client ID** and **Client Secret**.
+  </Step>
+  <Step title="Save and verify">
+    Click **Save & verify**. When it works you see **Connected to Ola Maps**.
+  </Step>
+</Steps>
+
+To change the credentials later, use **Replace**. To stop using Ola Maps, use **Remove**.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I see 'Credentials need attention' or 'Ola Maps stopped accepting your credentials'">
+    Ola Maps is rejecting your Client ID or Client Secret. Until this is fixed, shoppers see the manual address form. Click **Check again**. If it still fails, copy fresh credentials from Ola Maps and click **Replace**.
+  </Accordion>
+  <Accordion title="Returning shoppers are not seeing their saved address">
+    Check that **Prefill customers' saved addresses** is on. The shopper must also sign in with the same mobile number they used before.
+  </Accordion>
+  <Accordion title="Shoppers are asked to pick an address every time">
+    Turn off **Always ask customers to choose an address**.
+  </Accordion>
+</AccordionGroup>

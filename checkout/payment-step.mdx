@@ -1,0 +1,94 @@
+---
+title: "Customize the payment step"
+sidebarTitle: "Payment step"
+description: "Set fonts and colours, price breakdown, COD confirmation, payment order, the recommended method and delivery estimate."
+icon: "sliders"
+---
+
+The **Payments** tab in **Customization** controls how the payment step looks and which option is highlighted.
+
+<Note>
+  This tab changes how payment options are **shown**. To decide which options are **offered** (for example, hiding COD for some carts), use payment rules in [RTO Suite](/rto-suite/overview).
+</Note>
+
+## Open the Payments tab
+
+1. In the left sidebar, click **Customization**.
+2. Click the **Payments** tab.
+3. Make your changes and save.
+
+<Frame>
+  <img src="/images/dashboard/customization-payments.jpg" alt="Customization Payments tab showing the Payment method order, Recommended payment method, Delivery estimate and Reward bar sections" />
+</Frame>
+
+## Fonts and colours
+
+Use **Fonts & colours** to match the checkout to your brand. Leave a field blank to keep the built-in styling. Click **Reset all** to go back to the defaults.
+
+| Group | What you can change |
+| --- | --- |
+| **Typography** | Font family |
+| **Header** | Header background, total amount colour |
+| **Delivery estimate** | Background and text colour |
+| **Delivery address** | Font size, weight and colour; section heading size and colour |
+| **Payment options** | Method name and description size and colour |
+| **Cards & accents** | Card background and text, accent colour, button label colour, savings badge, COD fee badge, order summary text size |
+
+Sizes go from 10px to 20px. Colours are entered as codes, for example `#111827`.
+
+## Price breakdown
+
+**Show price breakdown on payment options** adds a **View details** link to each option, so shoppers can see how the amount is made up.
+
+## COD order confirmation
+
+**Ask shoppers to confirm COD orders** is on by default. When a shopper picks Cash on Delivery, they see a **Confirm Your Order** sheet with an option to **Pay online** instead. This gives COD buyers one more chance to prepay.
+
+## Exit feedback
+
+**Ask shoppers why they are leaving** shows a short question when a shopper closes the checkout without ordering. See [Exit feedback](/checkout/exit-feedback).
+
+## Payment method order
+
+**Payment method order** sets the order of the options on the payment step. Use the up and down arrows to move an option. Click **Reset to default** to undo your changes.
+
+A row marked **Hidden — turn on in RTO Suite** is not offered by your payment rules. Changing the order will not make it appear.
+
+For a full walkthrough, see [Payment option priority](/dashboard-handbook/payment-option-priority).
+
+## Recommended payment method
+
+Choose one option under **Recommended payment method** to highlight it with a **Most people use this!** banner. Choose **No recommendation** to remove the banner.
+
+<Tip>
+  Recommending UPI is a simple way to move more shoppers to prepaid.
+</Tip>
+
+## Delivery estimate
+
+Tells shoppers when to expect their order.
+
+- Enter the default text, up to 60 characters. Default: "5–8 business days".
+- Use **By state** to show a different estimate for specific states. Pick the states and enter the minimum and maximum days.
+
+## Reward bar
+
+The reward bar is the progress bar shoppers see when a [free gift campaign](/offers/free-gift) with spend tiers is running.
+
+- **Position:** where the bar appears. The default is **Below the delivery address**.
+- **Show the "View all rewards" link:** lets shoppers see every tier.
+- **Celebrate when a tier unlocks:** shows a small celebration when the shopper reaches a tier.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="A colour or size is not accepted">
+    Colours must be codes such as `#111827`. Sizes must be written like `14px`.
+  </Accordion>
+  <Accordion title="A payment method is missing at checkout">
+    This tab only changes order and style. Check your rules in **RTO Suite**: the method may be turned off there or restricted for that cart.
+  </Accordion>
+  <Accordion title="The recommended banner is not showing">
+    The recommended method must be offered for that cart. If your rules hide it, the banner is not shown.
+  </Accordion>
+</AccordionGroup>

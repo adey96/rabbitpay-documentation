@@ -1,0 +1,83 @@
+---
+title: "Customize the checkout: logo, banner and sign-in options"
+sidebarTitle: "Branding and sign-in"
+description: "Set your logo, promo banner, OTP buttons, guest checkout and reservation timer in Customization → General."
+icon: "palette"
+---
+
+The **Customization** page controls how RabbitPay checkout looks and behaves. It has four tabs: **General**, **Address**, **Payments** and **Checkout button**. This page covers the **General** tab.
+
+As you change settings, the **Live preview** on the right shows the result. Nothing changes on your store until you save.
+
+## Open Customization
+
+1. In the left sidebar, click **Customization**.
+2. Stay on the **General** tab.
+3. Make your changes, then save from the bar that says **You have unsaved customization changes**.
+
+<Frame>
+  <img src="/images/dashboard/customization-general.jpg" alt="Customization page with the General, Address, Payments and Checkout button tabs highlighted and the live preview on the right" />
+</Frame>
+
+## Logo
+
+In **Logo URL**, paste the web address of your logo image. A logo uploaded to Shopify Files works well. Its address starts with `https://cdn.shopify.com/`.
+
+## Promo banner
+
+A strip at the top of the checkout for a short message, such as "Free shipping above ₹999".
+
+| Setting | What it does |
+| --- | --- |
+| **Show banner** | Turns the banner on or off. |
+| Banner message | The text shown in the banner. |
+| **Banner background** | The banner colour. |
+| **Banner text** | The text colour. |
+
+## Mobile checkout options
+
+These decide how shoppers sign in and what extra blocks they see.
+
+| Setting | What it does | When to use it |
+| --- | --- | --- |
+| **Show Offers & Rewards** | Shows your discounts inside the checkout. | Turn on if you created discounts in **Discounts**. |
+| **Collect GST number** | Lets business buyers enter a GSTIN. You can also tick **Make GST number mandatory**. | Turn on if you sell to businesses. |
+| **Show Continue (SMS) button** | Sends the OTP by SMS. On by default. | Keep on for most stores. |
+| **Show WhatsApp button** | Lets shoppers get the OTP on WhatsApp. | Turn on if your shoppers prefer WhatsApp. |
+| **Send OTP on both SMS and WhatsApp** | Sends the code on both channels at once. Each WhatsApp OTP is charged to your wallet. | Turn on if SMS delivery is slow for your shoppers. |
+| **Guest checkout (no OTP)** | New customers skip the OTP. | Use with care. See the warning below. |
+
+<Warning>
+  Guest checkout applies to both prepaid and COD orders. Without an OTP, fake phone numbers on COD orders become more likely, which can raise your RTO.
+</Warning>
+
+## Reservation timer
+
+Shows a countdown in the checkout to encourage shoppers to finish.
+
+| Setting | What it does |
+| --- | --- |
+| **Enable timer** | Turns the timer on or off. |
+| **Timer duration (minutes)** | From 1 to 60 minutes. Default: 10. |
+| **Timer background** | The timer colour. |
+
+<Note>
+  The timer is for display only. The cart is not cleared when it runs out.
+</Note>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My changes are not showing on the store">
+    Check that you saved. After saving you should see "Customization saved". Then refresh your store page and open the checkout again.
+  </Accordion>
+  <Accordion title="The logo is not showing">
+    Open the logo address in a new browser tab. If the image does not load there, the address is wrong. Copy it again from Shopify Files.
+  </Accordion>
+  <Accordion title="The timer says 'Enter between 1 and 60 minutes'">
+    The duration must be a whole number from 1 to 60.
+  </Accordion>
+  <Accordion title="Offers & Rewards is on but nothing appears">
+    The block shows only discounts that are **Live** and have **Show in checkout popup** turned on. See [Discounts](/offers/discounts).
+  </Accordion>
+</AccordionGroup>

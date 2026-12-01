@@ -1,0 +1,92 @@
+---
+title: "Discounts"
+description: "Create Shopify discounts from RabbitPay and show them in the checkout's Offers & Rewards section."
+icon: "tag"
+---
+
+The **Discounts** page lets you create discounts that are saved in Shopify and shown to shoppers inside RabbitPay checkout.
+
+<Note>
+  This page is for coupon-style discounts. To give a discount for choosing prepaid payment, use a payment rule instead. See [Prepaid discount](/integrations/prepaid-discount).
+</Note>
+
+## Create a discount
+
+<Steps>
+  <Step title="Open Discounts">
+    In the left sidebar, click **Discounts**, then click **New discount**.
+  </Step>
+  <Step title="Enter the details">
+    - **Title (internal name):** only you see this.
+    - **Method:** **Discount code** (the customer enters a code) or **Automatic** (applies at checkout, no code).
+    - **Discount code:** type a code or click **Generate**.
+    - **Type:** **Percentage off**, **Fixed amount off** or **Buy X get Y**.
+    - **Value:** the percentage or amount.
+  </Step>
+  <Step title="Choose what it applies to">
+    Under **Applies to**, choose **All products**, **Specific products** or **Specific collections**.
+  </Step>
+  <Step title="Set requirements (optional)">
+    Under **Purchase requirements**, choose a minimum purchase amount or a minimum quantity of items. You can also set a maximum.
+  </Step>
+  <Step title="Show it in the checkout">
+    Turn on **Show in checkout popup**. Add a **Headline**, an optional **Unlock text**, and a **Display order**.
+  </Step>
+  <Step title="Save">
+    Save the discount. Its status becomes **Live** once it is synced to Shopify.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/dashboard/discount-create.jpg" alt="Create discount form with Discounts selected in the sidebar and the Method and Type fields highlighted" />
+</Frame>
+
+## Settings explained
+
+| Setting | What it does |
+| --- | --- |
+| **Auto-apply in RabbitPay checkout when the cart is eligible** | Applies the code for the shopper automatically, so they do not need to type it. |
+| **Maximum** (under Purchase requirements) | A maximum purchase amount or quantity. A maximum is enforced in RabbitPay checkout only. |
+| **Total usage limit** | How many times the code can be used in total. Leave blank for unlimited. Code discounts only. |
+| **Limit to one use per customer** | Each customer can use the code once. Code discounts only. |
+| **Combinations** | Whether it can be combined with **Order discounts**, **Product discounts** and **Shipping discounts**. |
+| **Active dates** | Optional start and end date. |
+| **Show in checkout popup** | Displays the offer in the checkout's Offers & Rewards section once synced to Shopify. |
+
+## Buy X get Y
+
+Choose **Buy X get Y** as the type to give a product free or at a lower price when the shopper buys something else.
+
+- **Customer buys:** set a minimum quantity or minimum amount, and which items qualify.
+- **Customer gets:** set the **Quantity** and the **Discount on those items**, from 1 to 100. 100 means the item is free.
+
+## Statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Live** | Synced to Shopify and active. |
+| **Pending** | Being synced to Shopify. |
+| **Sync failed** | Shopify did not accept it. Open the row menu and click **Retry Shopify sync**. |
+| **Inactive** | Turned off. |
+
+## Edit, turn off or delete
+
+Open the menu on a row to **Edit**, **Activate** or **Deactivate**, **Retry Shopify sync** or **Delete**. Deleting a discount also removes it from Shopify.
+
+<Tip>
+  For the Offers & Rewards section to appear, turn on **Show Offers & Rewards** in **Customization → General**.
+</Tip>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The discount shows 'Sync failed'">
+    The discount was saved in RabbitPay but Shopify rejected it. Open the row menu and click **Retry Shopify sync**. If it fails again, check that the code is not already used by another discount in Shopify.
+  </Accordion>
+  <Accordion title="The discount is not shown in the checkout">
+    Check three things: the status is **Live**, **Show in checkout popup** is on for the discount, and **Show Offers & Rewards** is on in **Customization → General**.
+  </Accordion>
+  <Accordion title="The code works in RabbitPay but the maximum is ignored in Shopify checkout">
+    A maximum purchase amount or quantity is enforced in RabbitPay checkout only.
+  </Accordion>
+</AccordionGroup>

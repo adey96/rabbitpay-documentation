@@ -1,78 +1,97 @@
 ---
-title: "Order Management"
-description: "Manage orders, fulfillment status, refunds, and cancellations."
+title: "Orders, refunds and cancellations"
+sidebarTitle: "Orders and refunds"
+description: "Find orders in the RabbitPay dashboard, read the RTO risk badge, refund a payment and cancel a COD order."
 icon: "box"
 ---
 
-Orders created through RabbitPay live in **both** RabbitPay and Shopify. Shopify remains the source of truth for fulfillment; RabbitPay is the source of truth for payment, COD, and risk.
+Every order placed through RabbitPay checkout is created in Shopify and also shown in the RabbitPay dashboard. You keep fulfilling orders in Shopify as usual. Use the RabbitPay **Orders** page to check payments, refund money and cancel unpaid COD orders.
 
-## Lifecycle
+## Find an order
 
-```text
-pending → paid → fulfilled → delivered
-                ↘ cancelled
-                ↘ refunded (partial or full)
-```
+1. In the left sidebar, click **Orders**.
+2. Use the search box to search by order number, customer, email or phone.
+3. Narrow the list with the two filters:
+   - **Payment:** Paid, Partially paid, Pending, Refunded, Partially refunded, Voided.
+   - **Fulfillment:** Unfulfilled, Fulfilled, Partially fulfilled, Scheduled, On hold.
+4. Click the **Order #**, **Date** or **Amount** column heading to sort.
 
-| Status | Meaning |
+### What the columns mean
+
+| Column | What it shows |
 | --- | --- |
-| `pending` | Session completed, awaiting payment capture (COD or async UPI) |
-| `paid` | Payment captured (fully or the prepaid portion of a partial) |
-| `fulfilled` | Marked fulfilled in Shopify |
-| `delivered` | Delivery confirmed (COD collected) |
-| `cancelled` | Cancelled before fulfillment |
-| `refunded` | One or more refunds issued |
+| **Payment** | The payment status and the gateway used. COD orders show **COD**. Cancelled orders show **Cancelled**. |
+| **Fulfillment** | The fulfillment status from Shopify. |
+| **RTO risk** | **High risk**, **Medium risk** or **Low risk**, with a score out of 100. Shown when the return-risk engine is on. |
+| **Amount** | The amount paid. If it is different from the order value, the order value is shown underneath. |
 
-## Fetching orders
+<Tip>
+  The risk score estimates how likely an order is to be refused or returned, based on the customer's pincode and past orders. **COD off** next to the badge means the engine advised against Cash on Delivery for this customer.
+</Tip>
 
-```bash
-curl "https://api.rabbitpay.ai/v1/orders?status=paid&limit=50" \
-  -H "Authorization: Bearer sk_live_your_key"
-```
+## Open an order
 
-## Updating an order
+Click any row to open the order details. You will see:
 
-Most order updates flow **from Shopify** (fulfillment, tags, notes). RabbitPay syncs these via Shopify webhooks. You can also add metadata directly:
+- **Items:** subtotal, discount, shipping, tax and total.
+- **Customer** and **Shipping address**.
+- **Return risk:** the score and the reasons behind it.
+- **Payment:** the method and status.
+- **Converted from COD to Prepaid:** shown when a COD buyer paid online later. It lists the original COD total, the prepaid discount, any COD fee that was removed, and what the customer paid.
 
-```bash
-curl https://api.rabbitpay.ai/v1/orders/ord_01H8Z... \
-  -X PATCH \
-  -H "Authorization: Bearer sk_live_your_key" \
-  -d '{ "metadata": { "warehouse": "BLR-2" } }'
-```
+## Refund a payment
 
-## Cancellations
+You can refund a prepaid or partially paid order from the dashboard. The money goes back through the same payment gateway.
 
-Cancellations must originate in Shopify Admin (or via the Shopify Admin API). RabbitPay listens to `orders/cancelled` and automatically:
+<Steps>
+  <Step title="Open the order">
+    Go to **Orders** and click the order.
+  </Step>
+  <Step title="Click Refund">
+    In the refund card, click **Refund**. The **Refund payment** window opens.
+  </Step>
+  <Step title="Enter the amount">
+    In **Refund amount**, enter how much to refund. The window shows how much is available for refund.
+  </Step>
+  <Step title="Add a reason (optional)">
+    Only you and your staff can see the reason.
+  </Step>
+  <Step title="Confirm">
+    Click the **Refund ₹…** button.
+  </Step>
+</Steps>
 
-1. Refunds the prepaid amount (if any)
-2. Marks the RabbitPay order `cancelled`
-3. Fires `order.cancelled` webhook
+After you confirm, the order shows the refund history, including the refund ID and the bank reference once the gateway provides it. **Refund settling…** means the gateway is still processing it.
 
-## Refunds
+<Note>
+  When a payment is refunded or an order is cancelled, the RabbitPay transaction fee for that order is returned to your wallet. You can see these under **Wallet → Refund credits**.
+</Note>
 
-Issue refunds via API or Dashboard. Refunds route back to the original payment method — UPI to UPI, card to card. **COD balances cannot be refunded via API**; handle them out-of-band.
+## Cancel a COD order
 
-```bash
-curl https://api.rabbitpay.ai/v1/refunds \
-  -H "Authorization: Bearer sk_live_your_key" \
-  -H "Idempotency-Key: refund-order-8471" \
-  -d '{
-    "order_id": "ord_01H8Z9K7P2Y",
-    "amount": 74950,
-    "reason": "partial_return"
-  }'
-```
+You can cancel a Cash on Delivery order from the dashboard when nothing has been collected and the order is not fulfilled yet.
 
-### Refund reasons
+1. Open the order.
+2. In the **Cash on delivery** card, click **Cancel order**.
+3. Confirm in the **Cancel this order?** window. This cannot be undone.
 
-- `customer_request`
-- `duplicate`
-- `fraudulent`
-- `product_defect`
-- `partial_return`
-- `other`
+Cancelling closes the order in Shopify, puts the items back in stock and removes the RabbitPay fee for that order.
 
-## Exports
+After a prepaid order is fully refunded, the same **Cancel order** button appears so you can close it in Shopify and restock the items.
 
-Export orders as CSV or JSON from Dashboard → **Orders → Export**, or fetch scheduled exports via the Reports API. Exports include the full RabbitPay risk and COD reconciliation columns not available in Shopify.
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I do not see a Refund button">
+    Refunds are available only when money was collected online. A fully COD order has nothing to refund.
+  </Accordion>
+  <Accordion title="I do not see a Cancel order button on a COD order">
+    The button appears only while the order is unpaid and unfulfilled. If it is already fulfilled, handle it in Shopify.
+  </Accordion>
+  <Accordion title="A refund shows 'Attempt failed'">
+    The gateway did not accept the refund. Try again. If it keeps failing, contact support with the order number.
+  </Accordion>
+  <Accordion title="The RTO risk column is empty">
+    Turn on the **Return-risk engine** in **RTO Suite**. Scores appear on new orders after it is on.
+  </Accordion>
+</AccordionGroup>

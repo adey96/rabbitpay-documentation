@@ -1,0 +1,85 @@
+---
+title: "Connect your payment gateway"
+sidebarTitle: "Connect a gateway"
+description: "Connect Razorpay, PayU, Cashfree Payments, PhonePe, Paytm or Easebuzz so shoppers can pay online at checkout."
+icon: "plug"
+---
+
+RabbitPay collects prepaid and partial payments through **your own** payment gateway account, so the money settles directly to you.
+
+## Supported gateways and the keys you need
+
+| Gateway | Keys you need |
+| --- | --- |
+| **Razorpay** | Key ID, Key secret |
+| **PayU** | Merchant Key, Salt, Environment |
+| **Cashfree Payments** | App ID, Secret Key, Environment |
+| **PhonePe** | Client ID, Client Secret, Client Version, Webhook username, Webhook password, Environment |
+| **Paytm** | Merchant ID (MID), Merchant Key, Website name (optional), Environment |
+| **Easebuzz** | Merchant Key, Salt, Environment |
+
+You get these keys from your gateway's own dashboard.
+
+## Connect a gateway
+
+<Steps>
+  <Step title="Get your keys">
+    Sign in to your gateway's dashboard and copy the keys listed above. Use **live** keys for real orders. For Razorpay, follow [Generate Razorpay API token](/integrations/razorpay/generate-api-token).
+  </Step>
+  <Step title="Open Settings → Payments">
+    In the RabbitPay dashboard, open **Settings**, then **Payments**. Click **Configure** on your gateway.
+  </Step>
+  <Step title="Enter the keys">
+    Paste your keys. If the gateway has an **Environment** option, choose **Test** for test keys and **Production** for live keys.
+  </Step>
+  <Step title="Set up the webhook">
+    In your gateway's dashboard, add the RabbitPay webhook. It tells RabbitPay when a payment succeeds, even if the shopper closes the page. Then tick **I have successfully configured the webhook**. For Razorpay, follow [Configure Razorpay webhook](/integrations/razorpay/configure-webhook). Each gateway card also has a **Setup guide** link.
+  </Step>
+  <Step title="Save and enable">
+    Save. The gateway card now shows a switch. Turn it to **Enabled** to start taking payments.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/dashboard/settings-payment-gateways.jpg" alt="Settings Payments page showing the Razorpay, PayU, Cashfree, PhonePe, Paytm and Easebuzz gateway cards" />
+</Frame>
+
+## Gateway statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Not configured** | No keys saved yet. |
+| **Active** | Keys are saved and the gateway is enabled. |
+| **Disabled** | Keys are saved, but the gateway is switched off. |
+| **Primary** | The gateway used for payment links, such as COD to prepaid. |
+
+## Only one gateway is active at a time
+
+Checkout sends payments to one gateway. When you enable a gateway, any other enabled gateway is switched off automatically, and a message tells you which one.
+
+Turning a gateway off does **not** switch another one on. If you turn your only gateway off, online payments stop until you enable one again.
+
+## Change keys or disconnect
+
+- **Change keys:** click **Edit** on the gateway and enter the new keys. You do not need to tick the webhook box again.
+- **Disconnect:** click **Disconnect**, then confirm in the **Delete Credentials?** window. This removes the saved keys.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Shoppers cannot pay online">
+    Check that your gateway shows **Enabled** in **Settings → Payments**. If it has an **Environment** option, check that it matches your keys: live keys need **Production**.
+  </Accordion>
+  <Accordion title="Paytm shows 'System Error'">
+    This happens when a live Merchant ID is used with the **Test** environment. Switch the environment to **Production**, or use test keys.
+  </Accordion>
+  <Accordion title="Payment succeeded but the order is missing">
+    This usually means the webhook is not set up. Add it in your gateway's dashboard, then contact support with the payment ID.
+  </Accordion>
+  <Accordion title="I enabled a second gateway and the first one stopped">
+    That is expected. Only one gateway can be active. Enable the one you want to use.
+  </Accordion>
+  <Accordion title="COD to prepaid links are not being sent">
+    Payment links need an enabled gateway. Enable one in **Settings → Payments**.
+  </Accordion>
+</AccordionGroup>

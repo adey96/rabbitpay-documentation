@@ -1,6 +1,6 @@
 ---
 title: "FAQs"
-description: "Answers to the most common questions about RabbitPay."
+description: "Short answers to the questions merchants ask most about RabbitPay."
 icon: "circle-question"
 ---
 
@@ -8,78 +8,86 @@ icon: "circle-question"
 
 <AccordionGroup>
   <Accordion title="What is RabbitPay?">
-    RabbitPay is a 1-Click Checkout platform built for Shopify merchants in India. It replaces the multi-step Shopify checkout with a single OTP-verified tap, supports partial payments and COD, and reduces RTO through built-in risk scoring.
+    RabbitPay is a one-click checkout for Shopify stores. Shoppers confirm their mobile number with a one-time code, see their saved address already filled in, and pay online, pay part upfront, or choose Cash on Delivery.
   </Accordion>
-
-  <Accordion title="How is RabbitPay different from Shopify's native checkout?">
-    Shopify's checkout is generic and multi-step. RabbitPay is India-first — UPI native, WhatsApp OTP, address auto-fill from phone, and COD/partial payment rules that Shopify doesn't ship out of the box.
+  <Accordion title="Do I need a developer to set it up?">
+    No. The RabbitPay team installs it with you, and you configure everything from the dashboard. Start with the [Quick start](/getting-started/quick-start).
   </Accordion>
-
-  <Accordion title="Does RabbitPay work with Shopify Plus?">
-    Yes. RabbitPay is compatible with Basic, Shopify, Advanced, and Plus plans. Plus stores can additionally use Shopify Functions to hook into the flow.
+  <Accordion title="Can I use RabbitPay on only some products?">
+    Yes. Go to **Settings → Checkout Type** and choose **Only selected products** or **All except selected products**. Other products keep your normal Shopify checkout.
   </Accordion>
-</AccordionGroup>
-
-## Pricing & billing
-
-<AccordionGroup>
-  <Accordion title="How is RabbitPay priced?">
-    RabbitPay charges a flat fee per successful order plus payment processing. See [rabbitpay.ai/pricing](https://rabbitpay.ai/pricing) for the current tiers. There are no setup fees.
-  </Accordion>
-
-  <Accordion title="When do I get paid out?">
-    Prepaid orders are settled **T\+1** to your linked bank account. COD is settled after courier remittance, typically **T\+7 to T\+10**.
-  </Accordion>
-
-  <Accordion title="Do you charge for failed orders?">
-    No. You only pay for successful transactions.
+  <Accordion title="Where do my orders go?">
+    Orders are created in your Shopify store as usual. You can also see them in **Orders** in the RabbitPay dashboard. See [Orders and refunds](/product/order-management).
   </Accordion>
 </AccordionGroup>
 
-## Technical
+## Payments
 
 <AccordionGroup>
-  <Accordion title="Can I use RabbitPay with a headless storefront?">
-    Yes. Use the [JavaScript SDK](/api/sdks) with the REST API. RabbitPay does not require Shopify's storefront — only its Admin API for order creation.
+  <Accordion title="Which payment gateways are supported?">
+    Razorpay, PayU, Cashfree Payments, PhonePe, Paytm and Easebuzz. You connect your own gateway account in **Settings → Payments**, so payments settle directly to you.
   </Accordion>
-
-  <Accordion title="How do I test without processing real payments?">
-    Use `sk_test_...` keys. Test cards, test UPI IDs, and OTP `123456` are documented in the [Quick Start](/getting-started/quick-start).
+  <Accordion title="Can I use two gateways at the same time?">
+    No. Only one gateway can be enabled at a time. When you enable one, any other enabled gateway is switched off.
   </Accordion>
-
-  <Accordion title="How long are webhook signing secrets valid?">
-    Indefinitely, until you rotate them. Rotate immediately if you suspect exposure.
+  <Accordion title="How do I offer a discount for paying online?">
+    Add a discount to your full-payment rule in **RTO Suite**. See [Prepaid discount](/integrations/prepaid-discount).
   </Accordion>
-
-  <Accordion title="Does RabbitPay store card details?">
-    RabbitPay is PCI DSS Level 1 compliant. Cards are tokenized via our acquiring partners — raw PAN never touches your servers or ours.
+  <Accordion title="Can I refund an order from RabbitPay?">
+    Yes. Open the order in **Orders** and click **Refund**. The money goes back through your payment gateway. See [Orders and refunds](/product/order-management).
   </Accordion>
 </AccordionGroup>
 
-## COD & partial payments
+## COD and RTO
 
 <AccordionGroup>
-  <Accordion title="Can I disable COD for specific pincodes?">
-    Yes. Create a [COD rule](/integrations/cod-management) with a pincode condition and action `disable_cod`.
+  <Accordion title="Can I charge a fee for Cash on Delivery?">
+    Yes. Set a COD fee on your COD rule in **RTO Suite**. See [COD fees](/integrations/how-to-set-up-cod-fees).
   </Accordion>
-
-  <Accordion title="What happens if the shopper refuses delivery on a partial order?">
-    The prepaid amount is automatically refunded to the shopper's source once the courier marks the shipment RTO. The COD balance is never captured.
+  <Accordion title="Can I collect part of the payment upfront?">
+    Yes. Create a partial payment rule with a percentage or a fixed amount. The rest is collected on delivery. See [Partial payments](/integrations/partial-payments).
   </Accordion>
-
-  <Accordion title="Can I offer partial payments only for high-value carts?">
-    Yes — use `conditions.cart_value_min` when creating the partial payment rule.
+  <Accordion title="Can I turn off COD for some pincodes or products?">
+    Yes. Use zipcode restrictions or product restrictions on the COD rule. See [Zipcode restrictions](/integrations/zipcode-restrictions) and [Disable COD for specific products](/integrations/disable-cod-for-products).
+  </Accordion>
+  <Accordion title="Can I offer partial payment only for high-value carts?">
+    Yes. Set a minimum cart total on the rule. See [Cart value rules](/integrations/payment-rules-by-cart-value).
+  </Accordion>
+  <Accordion title="What is the return-risk engine?">
+    It scores every checkout for return-to-origin risk, using the customer's pincode and order history. You turn it on in **RTO Suite**. Scores then appear on **Orders** and **Abandoned Cart**. You can also choose to grey out COD for high-risk customers.
   </Accordion>
 </AccordionGroup>
 
-## Support
+## Messages and billing
 
 <AccordionGroup>
+  <Accordion title="Do I need my own WhatsApp or SMS account?">
+    No. RabbitPay sends OTPs and notifications for you and charges each message to your wallet. See [Customer notifications](/notifications/customer-notifications).
+  </Accordion>
+  <Accordion title="Can I change the wording of the messages?">
+    Not from the dashboard. You can preview each message, choose when it is sent and add a discount.
+  </Accordion>
+  <Accordion title="What is the minimum wallet recharge?">
+    ₹500. Go to **Wallet → Add to balance**. If GST applies, it is added on top of the recharge amount.
+  </Accordion>
+  <Accordion title="Why did my notifications stop?">
+    On wallet billing, messages pause when your balance drops below the floor. Add balance in **Wallet** to start them again.
+  </Accordion>
+  <Accordion title="Where can I see what I was charged?">
+    **Billing & Statements** lists every charge by category and lets you view a monthly statement. **Logs → Usage Charges** shows the individual records.
+  </Accordion>
+</AccordionGroup>
+
+## Team and account
+
+<AccordionGroup>
+  <Accordion title="Can I give my staff access?">
+    Yes. Go to **Settings → Users & Permissions** and click **Add team member**. Choose which sections each person can open.
+  </Accordion>
+  <Accordion title="How do I add my GSTIN?">
+    Go to **Settings → Store Details** and edit your business details. See [Add GSTIN](/dashboard-handbook/add-gst-in).
+  </Accordion>
   <Accordion title="How do I contact support?">
-    Email [support@rabbitpay.ai](mailto:support@rabbitpay.ai) or open a ticket from the Dashboard. Enterprise plans include a dedicated Slack channel.
-  </Accordion>
-
-  <Accordion title="Where do I report a security issue?">
-    Please email [security@rabbitpay.ai](mailto:security@rabbitpay.ai). We run a responsible disclosure program with rewards up to ₹5,00,000.
+    See [Contact support](/support/contact-us).
   </Accordion>
 </AccordionGroup>

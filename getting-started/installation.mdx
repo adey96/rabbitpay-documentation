@@ -1,99 +1,45 @@
 ---
 title: "Installation"
-description: "Install RabbitPay on Shopify or wire it into a headless storefront."
+description: "How RabbitPay is installed on your Shopify store and how to open the dashboard."
 icon: "download"
 ---
 
-RabbitPay can be installed in two ways depending on your stack.
+RabbitPay is installed on your Shopify store by the RabbitPay team together with you. There is nothing to code.
 
-<Tabs>
-  <Tab title="Shopify (recommended)">
-    The easiest path — a native Shopify app with theme extensions.
+## How installation works
 
-    <Steps>
-      <Step title="Install the app">
-        Visit the [RabbitPay listing on the Shopify App Store](https://apps.shopify.com/rabbitpay) and click **Add app**.
-      </Step>
-      <Step title="Authorize scopes">
-        Approve the requested scopes: `read_products`, `write_orders`, `read_customers`, `write_draft_orders`.
-      </Step>
-      <Step title="Enable the theme extension">
-        In your Shopify admin, go to **Online Store → Themes → Customize** and enable the **RabbitPay Buy Now** app embed.
-      </Step>
-      <Step title="Publish">
-        Save the theme. The Buy Now button is now live on your product pages.
-      </Step>
-    </Steps>
-  </Tab>
-  <Tab title="Headless / custom storefront">
-    Use the RabbitPay JavaScript SDK to render checkout anywhere.
+<Steps>
+  <Step title="Get your install link">
+    The RabbitPay team shares an install link for your store. If you do not have one yet, [contact us](/support/contact-us).
+  </Step>
+  <Step title="Approve the app in Shopify">
+    Open the link while signed in to your Shopify admin as the store owner. Shopify shows the permissions RabbitPay needs. Review them and approve.
+  </Step>
+  <Step title="Give collaborator access if asked">
+    The team may ask for collaborator access to finish setup on your theme. Follow [Shopify collaborator access](/getting-started/shopify-integration).
+  </Step>
+  <Step title="Open the dashboard">
+    In Shopify admin, go to **Apps → RabbitPay**. You can also sign in at [dashboard.rabbitpay.ai](https://dashboard.rabbitpay.ai) with your email and password.
+  </Step>
+</Steps>
 
-    ```bash
-    npm install @rabbitpay/js
-    ```
+## After installing
 
-    ```html
-    <script src="https://js.rabbitpay.ai/v1"></script>
-    <button id="buy-now">Buy Now</button>
-    
-    <script>
-      const rabbitpay = RabbitPay('pk_test_your_key');
-    
-      document.getElementById('buy-now').addEventListener('click', async () => {
-        const { checkout_url } = await fetch('/api/create-session', {
-          method: 'POST',
-        }).then(r => r.json());
-    
-        rabbitpay.checkout.open({ url: checkout_url });
-      });
-    </script>
-    ```
-  </Tab>
-  <Tab title="Server SDKs">
-    Install a server SDK to call the API.
+RabbitPay checkout does not go live straight away. The team switches it on after your store details, billing and payment gateway are set up. Follow the [Quick start](/getting-started/quick-start) checklist next.
 
-    ```bash Node.js
-    npm install @rabbitpay/node
-    ```
+## Signing in and your password
 
-    ```bash Python
-    pip install rabbitpay
-    ```
+- **From Shopify:** opening RabbitPay from **Apps** signs you in automatically.
+- **Directly:** use your email and password at [dashboard.rabbitpay.ai](https://dashboard.rabbitpay.ai).
+- **Change your password:** go to **Settings → Change Password**. Enter your old password, then the new one twice. The new password must be at least 8 characters. If you have never set a password, the old password is not required.
 
-    ```bash PHP
-    composer require rabbitpay/rabbitpay-php
-    ```
-
-    ```bash Ruby
-    gem install rabbitpay
-    ```
-  </Tab>
-</Tabs>
-
-## Environment configuration
-
-Store your API keys in environment variables — never commit them.
-
-```bash .env
-RABBITPAY_PUBLISHABLE_KEY=pk_test_...
-RABBITPAY_SECRET_KEY=sk_test_...
-RABBITPAY_WEBHOOK_SECRET=whsec_...
-```
-
-## Verify the install
-
-On a product page, the RabbitPay **Buy Now** button should render below Add to Cart. Clicking it opens the RabbitPay drawer. If it doesn't appear:
+## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="Button doesn't render on the storefront">
-    Confirm the theme app embed is enabled and the theme has been published. Clear the Shopify theme cache and reload.
+  <Accordion title="I do not see RabbitPay under Apps in Shopify">
+    The install was not completed. Open the install link again while signed in as the store owner and approve the permissions.
   </Accordion>
-
-  <Accordion title="401 Unauthorized on API calls">
-    Verify you're using the correct key for the environment. `sk_test_...` keys only work against `api.rabbitpay.ai` in test mode.
-  </Accordion>
-
-  <Accordion title="Webhooks not received">
-    Check that your endpoint is publicly reachable and returning 2xx within 5s. See [Webhooks → Debugging](/api/webhooks#debugging).
+  <Accordion title="Shopify says I do not have permission to install apps">
+    Only the store owner, or a staff member with app permissions, can install apps. Ask the store owner to open the link.
   </Accordion>
 </AccordionGroup>

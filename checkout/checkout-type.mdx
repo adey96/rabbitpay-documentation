@@ -1,0 +1,52 @@
+---
+title: "Choose which products use RabbitPay checkout"
+sidebarTitle: "Checkout type"
+description: "Show RabbitPay checkout on all products, only some products, or all except some."
+icon: "filter"
+---
+
+By default, every product on your store opens RabbitPay checkout. On the **Checkout Type** page you can limit it to some products or collections. Everything else uses your normal Shopify checkout.
+
+## Set where RabbitPay checkout appears
+
+<Steps>
+  <Step title="Open Checkout Type">
+    In the left sidebar, open **Settings**, then click **Checkout Type** in the Settings menu.
+  </Step>
+  <Step title="Pick an option">
+    In the **Where RabbitPay checkout appears** card, under **Products**, choose one option:
+
+    | Option | What happens |
+    | --- | --- |
+    | **All products** (default) | Every cart opens RabbitPay checkout. |
+    | **Only selected products** | Only carts with at least one of the products or collections you pick open RabbitPay checkout. |
+    | **All except selected products** | Every product uses RabbitPay checkout except the ones you pick. |
+  </Step>
+  <Step title="Select products or collections">
+    For the two "selected" options, use the **Products** and **Collections** pickers to choose items from your Shopify catalogue.
+  </Step>
+  <Step title="Save">
+    Click **Save**. Click **Discard** to go back to what was saved before.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/dashboard/settings-checkout-type.jpg" alt="Settings page with Checkout Type selected and the Where RabbitPay checkout appears card highlighted" />
+</Frame>
+
+## Things to know
+
+- **Mixed carts open RabbitPay.** If the cart contains any selected product, the whole cart goes through RabbitPay checkout.
+- **Collections stay up to date.** Products you add to a selected collection later are covered automatically.
+- **Nothing selected means nothing shows.** If you choose **Only selected products** and pick nothing, RabbitPay checkout will not appear on any product. The page warns you when this happens.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="RabbitPay checkout stopped appearing on my store">
+    Open **Checkout Type**. If you see the warning "Nothing selected", pick products or collections, or switch back to **All products**.
+  </Accordion>
+  <Accordion title="A product I excluded still opens RabbitPay checkout">
+    Check the rest of the cart. If any other product in the cart is covered, the whole cart uses RabbitPay checkout.
+  </Accordion>
+</AccordionGroup>

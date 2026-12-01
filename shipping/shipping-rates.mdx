@@ -1,0 +1,86 @@
+---
+title: "Shipping rates at checkout"
+sidebarTitle: "Shipping rates"
+description: "Choose where checkout shipping charges come from and set your own flat or order-value rates."
+icon: "truck"
+---
+
+By default, RabbitPay checkout uses the shipping rates from your Shopify shipping settings. On the **Shipping** page you can switch to rates you set in RabbitPay instead.
+
+## Which option should I use?
+
+| Option | Use it when |
+| --- | --- |
+| **Shopify shipping rates** (switch off) | You already manage shipping zones and rates in Shopify and want checkout to match them. |
+| **RabbitPay shipping rates** (switch on) | You want simple rates, such as one flat charge or free shipping above an amount. Checkout skips Shopify's shipping lookup, which makes it faster. |
+
+## Set your own shipping rates
+
+<Steps>
+  <Step title="Open Shipping">
+    In the left sidebar, click **Shipping**.
+  </Step>
+  <Step title="Turn on RabbitPay rates">
+    Switch on **Use RabbitPay shipping rates**. The **Shipping rates** card now shows **In use**.
+  </Step>
+  <Step title="Name the shipping method">
+    In **Shipping method name**, enter the name shoppers will see, for example "Standard delivery". Up to 60 characters.
+  </Step>
+  <Step title="Choose how to charge">
+    Under **Charge shipping by**, choose **Flat rate** or **Order value**. Both are explained below.
+  </Step>
+  <Step title="Check with the preview">
+    In the **Preview** card, enter an **Order amount** and a **Delivery state** to see what a shopper would be charged.
+  </Step>
+  <Step title="Save">
+    Save your changes from the bar that says **You have unsaved shipping changes**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/dashboard/shipping.jpg" alt="Shipping page with the Use RabbitPay shipping rates switch and the Charge shipping by options highlighted" />
+</Frame>
+
+## Flat rate
+
+One charge for every order.
+
+- In **Shipping charges**, enter the amount charged on every order.
+- Enter **0** for free shipping.
+- Use **By state** to charge a different amount for specific states.
+
+## Order value
+
+Charge by how much the order is worth, for example free shipping above ₹999.
+
+Each row has three fields: **Order from**, **Up to** and **Shipping charge**.
+
+| Order from | Up to | Shipping charge |
+| --- | --- | --- |
+| ₹0 | ₹499 | ₹80 |
+| ₹500 | ₹999 | ₹40 |
+| ₹1,000 | (blank) | ₹0 |
+
+To start quickly, click the suggested **₹80 / ₹40 / free above ₹1,000** set, then change the numbers. Click **Add range** to add a row.
+
+<Warning>
+  A range with no shipping charge filled in is skipped. Enter **0** if you want that range to be free.
+</Warning>
+
+## Shipping on partial payment orders
+
+When a shopper pays part of the order upfront, you can choose to collect the shipping charge with the advance. This is set on the payment rule, under **Shipping charge → Collect shipping charge upfront**. See [Partial payments](/integrations/partial-payments).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Checkout shows a different shipping charge than I set">
+    Check that **Use RabbitPay shipping rates** is on and that you saved. If it is off, the charge comes from Shopify. Then use the **Preview** card with the same order amount and state.
+  </Accordion>
+  <Accordion title="The preview says 'No shipping charged'">
+    No rate matches that order. For **Order value**, make sure your ranges cover the order amount with no gaps, and that each range has a charge filled in.
+  </Accordion>
+  <Accordion title="One state should have a different charge">
+    Under **Flat rate**, add a **By state** entry for that state.
+  </Accordion>
+</AccordionGroup>

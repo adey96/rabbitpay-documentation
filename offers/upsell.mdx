@@ -1,0 +1,113 @@
+---
+title: "Upsell offers at checkout"
+sidebarTitle: "Upsell"
+description: "Offer an extra product inside RabbitPay checkout, before payment, with an optional discount."
+icon: "arrow-trend-up"
+---
+
+An upsell shows one or more extra products inside the checkout, before the shopper pays. The shopper can add it to the order with one tap. You can give a discount on the offered product to make it more attractive.
+
+<Frame>
+  <img src="/images/dashboard/upsell-list.jpg" alt="RabbitPay dashboard with Upsell selected in the sidebar and the New offer button highlighted" />
+</Frame>
+
+## Create an upsell offer
+
+<Steps>
+  <Step title="Open Upsell">
+    In the left sidebar, click **Upsell**, then click **New offer**.
+  </Step>
+  <Step title="Name the offer">
+    In the **Offer** card, enter an **Offer name**. Only you see this name. Turn on the switch in this card when you want the offer to be live.
+  </Step>
+  <Step title="Choose when to show it">
+    In **When to show**, pick a **Trigger**:
+
+    | Trigger | The offer shows when |
+    | --- | --- |
+    | **Always** | Every checkout |
+    | **Cart contains products** | The cart has any of the products you pick |
+    | **Cart contains collections** | The cart has a product from the collections you pick |
+    | **Cart value range** | The cart total is between your minimum and maximum |
+  </Step>
+  <Step title="Choose what to offer">
+    In **What to offer**, pick **Products to offer** or **Collections to offer**. Set **Max products shown** (1 to 6).
+  </Step>
+  <Step title="Set the discount">
+    Choose a **Discount type**: **No discount**, **Percentage**, **Fixed amount** or **Free**. Then enter the **Discount value**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The offer appears in the list with a **Live** switch.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/dashboard/upsell-new-offer.jpg" alt="New offer form with the Offer name and Trigger fields highlighted" />
+</Frame>
+
+## Settings explained
+
+### Offer
+
+| Setting | What it does |
+| --- | --- |
+| **Offer name** | Your internal name for the offer. |
+| **Priority** | Decides which offer wins when more than one matches. A lower number wins. |
+
+### Display
+
+| Setting | What it does |
+| --- | --- |
+| **Headline** | The heading above the offer. Default: "Add this to your order". |
+| **Sub-text** | A short line under the headline. |
+| **Card colours** | The accent and background colour of the offer card. |
+| **Placement** | **Order summary** (default) or **Above payment methods**. |
+| **Show original price struck through** | Shows the old price crossed out next to the discounted price. |
+
+### Highlight banner
+
+Turn this on to show a strip above the offer.
+
+| Setting | What it does |
+| --- | --- |
+| **Banner text** | Up to 200 characters. Write `{discount}` where the discount should appear. |
+| **Style** | **Static strip** or **Scrolling**. For scrolling, choose **Slow**, **Normal** or **Fast**. |
+| **Background colour**, **Text colour** | The banner colours. |
+
+### Guard rails
+
+| Setting | What it does |
+| --- | --- |
+| **Hide if already in cart** | Does not offer a product the shopper already has in the cart. On by default. |
+| **Hide if out of stock** | Does not offer products that are out of stock. On by default. |
+| **Only one upsell per order** | The shopper can accept only one upsell per order. On by default. |
+| **Enable zipcode blacklist** | Hides the offer for the pincodes you list in **Blocked zipcodes**, separated by commas. |
+
+## Check how an offer is doing
+
+The Upsell list shows, for each offer:
+
+- **Shown:** how many times the offer was displayed.
+- **Added:** how many times shoppers added it.
+- **Take rate:** the share of times the offer was added after being shown.
+- **Revenue:** the revenue the offer brought in.
+
+## Turn off or delete an offer
+
+- To pause an offer, switch **Live** off in the list.
+- To remove it, click the delete icon.
+
+<Warning>
+  Deleting an offer happens immediately. There is no confirmation step, so switch it off instead if you may need it again.
+</Warning>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My offer is not showing at checkout">
+    Check that the **Live** switch is on and that the cart matches the trigger. Then check the guard rails: the offer is hidden if the product is already in the cart, out of stock, or the delivery pincode is in your blocked list.
+  </Accordion>
+  <Accordion title="A different offer is showing">
+    When several offers match, the one with the lowest **Priority** number is shown. Change the priority numbers to control the order.
+  </Accordion>
+</AccordionGroup>

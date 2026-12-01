@@ -1,0 +1,122 @@
+---
+title: "Customer notifications (SMS and WhatsApp)"
+sidebarTitle: "Customer notifications"
+description: "Turn on automatic SMS and WhatsApp messages for orders, COD verification, COD to prepaid and abandoned checkouts."
+icon: "comment-dots"
+---
+
+RabbitPay can message your customers automatically at key moments: when they order, when the order ships, and when they leave checkout without buying. You switch each message on or off from the **Customer Engagement** page.
+
+<Note>
+  You do not need to connect your own WhatsApp or SMS account. RabbitPay sends the messages for you, and each message is charged to your wallet. See your rates in **Billing & Statements → Your usage rates**.
+</Note>
+
+## Turn a notification on
+
+<Steps>
+  <Step title="Open Customer Engagement">
+    In the left sidebar, click **Customer Engagement**.
+  </Step>
+  <Step title="Switch on the channels">
+    In the **Customer Notifications** table, each row is one message. Tick **SMS**, **WhatsApp**, or both, for the messages you want.
+  </Step>
+  <Step title="Preview the message">
+    Click **Preview** to see how the message looks to your customer. Details such as the customer's name and order number are filled in automatically.
+  </Step>
+  <Step title="Send yourself a test">
+    Click **Test SMS** or **Test WA**, enter your phone number and click **Send test**.
+  </Step>
+  <Step title="Save">
+    Save from the bar that says **You have unsaved notification changes**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/dashboard/customer-engagement.jpg" alt="Customer Engagement page showing the Customer Notifications table with SMS and WhatsApp switches for each message" />
+</Frame>
+
+## The notifications
+
+### Order lifecycle
+
+| Notification | What it does | Channels |
+| --- | --- | --- |
+| **Order placed** | Confirms a successful order. | SMS, WhatsApp |
+| **Order Fulfilment / Tracking** | Shares tracking details once the order ships. | SMS, WhatsApp |
+| **COD Verification** | Asks COD buyers to confirm their order on WhatsApp. It is skipped for OTP-verified and partial-COD orders. | WhatsApp |
+| **COD → Prepaid** | Sends COD buyers a payment link, with an optional flat discount. When they pay, the same order is marked paid. | WhatsApp |
+
+### Recovery and growth
+
+| Notification | What it does | Channels |
+| --- | --- | --- |
+| **Abandoned Checkout** | Sends a checkout link, with an optional discount, to shoppers who did not finish. | SMS, WhatsApp |
+| **First-Time Purchase** | Welcomes new buyers, with an optional discount for their next order. | WhatsApp |
+
+<Note>
+  Message wording cannot be edited in the dashboard. You can preview each message, and set its timing and discount.
+</Note>
+
+## Abandoned checkout reminders
+
+Click **Reminders & discount** on the **Abandoned Checkout** row.
+
+| Setting | What it does |
+| --- | --- |
+| **1st / 2nd / 3rd reminder** | When each reminder is sent after the shopper leaves. Choose from 3 minutes to 72 hours, or **Don't send**. Set SMS and WhatsApp separately. |
+| **Auto-retry failed reminders** | If a reminder cannot be sent or delivered, it is tried again after 30 minutes, 1 hour, 2 hours, 4 hours and 6 hours, up to 5 retries. You are charged only for a reminder that is sent. |
+| **Offer a WhatsApp discount** | Adds a discount to the WhatsApp reminder. Enter the **Discount value** (for example 10%) and the **Discount code** (for example COMEBACK10). |
+
+<Tip>
+  Create the discount code first in **Discounts**, so it works when the shopper uses it.
+</Tip>
+
+## COD to prepaid
+
+Click **Discount & timing** on the **COD → Prepaid** row.
+
+| Setting | What it does |
+| --- | --- |
+| **Flat discount (₹)** | The discount for paying online. Use 0 for no discount. |
+| **Charge COD fee when buyer prepays** | Off means the COD fee is removed from the order when the buyer pays online. |
+| **Payment link expires after** | From 5 minutes to 24 hours. |
+| **Send first message** | **Immediately**, or after 5, 10 or 15 minutes. |
+| **1st / 2nd / 3rd reminder** | Follow-up messages before the link expires. |
+
+<Warning>
+  Payment links are created with your primary enabled gateway in **Settings → Payments**. No links are sent while no gateway is enabled.
+</Warning>
+
+## First-time purchase
+
+Click **Schedule & discount** on the **First-Time Purchase** row.
+
+- **Send after:** immediately, or from 30 minutes to 30 days after the first order.
+- **Discount value** and **Discount code:** the offer for their next order, for example WELCOME10.
+
+## Check what was sent
+
+Go to **Logs**:
+
+- **Message Logs** shows every SMS and WhatsApp message, its status and its charge.
+- **Abandoned Carts** shows each reminder, whether it was sent on the first try or on a retry, and whether the cart was recovered.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Messages have stopped sending">
+    On wallet billing, check **Wallet**. Notifications pause when your balance drops below the floor. Add balance to start them again.
+  </Accordion>
+  <Accordion title="COD to prepaid messages are not going out">
+    Check that a payment gateway is **Enabled** in **Settings → Payments**. Links cannot be created without one.
+  </Accordion>
+  <Accordion title="A reminder shows 'Not retried' in the logs">
+    Either **Auto-retry failed reminders** is off for that channel, or the failure is one that will not go away on its own, such as an invalid number.
+  </Accordion>
+  <Accordion title="A reminder shows 'Customer already ordered'">
+    The shopper completed their order before the reminder was due, so it was skipped. Nothing is wrong.
+  </Accordion>
+  <Accordion title="COD verification was not sent for an order">
+    It is skipped when the shopper already verified with an OTP at checkout, and for partial-COD orders.
+  </Accordion>
+</AccordionGroup>

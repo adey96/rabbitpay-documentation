@@ -1,85 +1,52 @@
 ---
-title: "Checkout Flow"
-description: "Anatomy of the RabbitPay 1-Click Checkout experience."
+title: "How RabbitPay checkout works"
+sidebarTitle: "Checkout flow"
+description: "What your shoppers see in RabbitPay checkout, step by step, and which dashboard setting controls each step."
 icon: "cart-shopping"
 ---
 
-The RabbitPay checkout is designed to complete a purchase in **under 7 seconds** for returning shoppers and **under 30 seconds** for first-time shoppers.
+RabbitPay checkout opens on top of your store when a shopper clicks to buy. It has five short steps.
 
-## The five stages
+## The five steps
 
 <Steps>
-  <Step title="Trigger">
-    Shopper clicks the **Buy Now** button (Shopify theme extension) or a custom trigger you wire up via `rabbitpay.checkout.open()`.
+  <Step title="Mobile number">
+    The shopper enters their mobile number. Returning shoppers see their recently used numbers and can pick one.
   </Step>
-  <Step title="Identify">
-    RabbitPay's drawer opens and asks for a mobile number. If the number matches a saved shopper, addresses and payment tokens are pre-loaded.
+  <Step title="OTP verification">
+    A 6-digit code is sent by SMS. You can also offer WhatsApp. The shopper enters the code to continue.
   </Step>
-  <Step title="Verify">
-    A 6-digit OTP is sent via SMS (with WhatsApp fallback). Verified sessions are tied to the device for 30 days.
+  <Step title="Address">
+    If the shopper has ordered before, their saved address appears already filled in, and they can edit it. New shoppers add an address once.
   </Step>
-  <Step title="Pay">
-    Shopper picks a payment method — UPI, cards, wallets, netbanking, EMI, or COD (subject to your [COD rules](/integrations/cod-management)).
+  <Step title="Payment">
+    The shopper sees the payment options your rules allow: UPI, cards, wallets, netbanking, EMI, part payment, or Cash on Delivery.
   </Step>
-  <Step title="Confirm">
-    RabbitPay creates the Shopify order, fires webhooks, and redirects to your `success_url` with the session ID appended.
+  <Step title="Order confirmed">
+    The order is created in your Shopify store, and the shopper sees a confirmation screen.
   </Step>
 </Steps>
 
-## Sequence diagram
+## What you can control
 
-```mermaid
-sequenceDiagram
-    participant S as Shopper
-    participant B as Browser
-    participant R as RabbitPay
-    participant SH as Shopify
-    participant M as Merchant server
+| Step | Setting | Where |
+| --- | --- | --- |
+| Mobile number and OTP | SMS button, WhatsApp button, OTP on both channels, guest checkout | **Customization → General** |
+| Address | Prefill saved addresses, always ask for an address, make email mandatory, address search | **Customization → Address** |
+| Payment | Which options appear, COD fee, part payment, discounts | **RTO Suite** |
+| Payment | Order of the options, recommended option, colours and fonts | **Customization → Payments** |
+| Offers | Discounts, upsell offers and free gifts shown in the checkout | **Discounts**, **Upsell**, **Free Gift** |
+| Shipping | Shipping charge shown at checkout | **Shipping** |
+| Which products | Which products open RabbitPay checkout | **Settings → Checkout Type** |
 
-    S->>B: Clicks Buy Now
-    B->>R: POST /checkout/sessions
-    R-->>B: session + checkout_url
-    B->>R: Opens drawer
-    R->>S: Prompt phone + OTP
-    S->>R: Submit OTP + payment
-    R->>SH: Create order (Admin API)
-    SH-->>R: order_id
-    R->>M: webhook order.paid
-    R-->>B: redirect success_url
-```
+## Where shoppers drop off
 
-## Customization
+The **Dashboard** page shows a **Checkout funnel** with the same steps: Phone entered → Verified → Address added → Reached payment → Order placed. Use it to see where shoppers leave.
 
-<CardGroup cols={2}>
-  <Card title="Brand colors" icon="paintbrush">
-    Match the drawer to your brand from Dashboard → **Branding**.
-  </Card>
+Shoppers who start checkout but do not order appear in **Abandoned Cart**. You can send them reminders automatically. See [Abandoned cart recovery](/integrations/abandoned-cart-recovery).
 
-  <Card title="Logo & favicon" icon="image">
-    Upload a square logo (min 512×512) and a favicon.
-  </Card>
+## Related
 
-  <Card title="Language" icon="language">
-    English, Hindi, Tamil, Telugu, Marathi, Bengali, and Kannada supported.
-  </Card>
-
-  <Card title="Custom fields" icon="list">
-    Collect GSTIN, corporate PO number, or gift messages inside the drawer.
-  </Card>
-</CardGroup>
-
-## Abandonment recovery
-
-When a shopper opens the drawer but doesn't complete checkout, RabbitPay stores the partial session for **24 hours** and can automatically:
-
-1. Send a WhatsApp / SMS nudge with a **one-tap resume link**
-2. Fire a `checkout.session.abandoned` webhook so you can trigger your own flows in Klaviyo, Wigzo, WebEngage, etc.
-
-## Analytics
-
-Every step is instrumented. In the Dashboard you'll find:
-
-- Funnel drop-off by step (Trigger → Identify → Verify → Pay → Confirm)
-- Median time-to-purchase per device / method
-- Conversion lift vs Shopify native checkout
-- COD-vs-prepaid mix per campaign UTM
+- [OTP verification](/product/otp-verification)
+- [Partial payments](/integrations/partial-payments)
+- [UPI QR payments](/product/upi-qr-payments)

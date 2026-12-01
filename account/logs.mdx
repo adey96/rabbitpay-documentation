@@ -1,0 +1,59 @@
+---
+title: "Logs"
+description: "Check orders, messages, usage charges and abandoned-cart reminders in one place."
+icon: "list"
+---
+
+The **Logs** page is where you check what happened: which orders came in, which messages were sent, and what you were charged for.
+
+## Open Logs
+
+In the left sidebar, click **Logs**. Every tab has a search box, a period selector (from 1 day to 90 days, default 30) and a **Refresh** button.
+
+<Frame>
+  <img src="/images/dashboard/logs.jpg" alt="Logs page with the Order Logs, Message Logs, Usage Charges and Abandoned Carts tabs highlighted" />
+</Frame>
+
+## The four tabs
+
+### Order Logs
+
+Shows orders with their date, customer, payment type, gateway, amount and status. The top shows totals for all orders, prepaid, COD, partial and cancelled.
+
+### Message Logs
+
+Shows every SMS, WhatsApp and IVR message: when it was sent, who it went to, its status and its charge. Filter by channel to see one type.
+
+### Usage Charges
+
+Shows each charged record. Filter by source: messages, pre-order OTP, abandoned cart, or order fees.
+
+### Abandoned Carts
+
+Shows each abandoned-cart reminder and what happened to it.
+
+| Status | Meaning |
+| --- | --- |
+| **Sent** | Sent on the first try. |
+| **Sent on retry** | The first try failed and a later try worked. |
+| **Retrying** | A retry is scheduled. |
+| **Failed** | No retries left. |
+| **Recovered** | The shopper came back and ordered. |
+| **Skipped** | Not sent, for example because the customer had already ordered. |
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="'Not retried — auto-retry is off for this channel'">
+    Turn on **Auto-retry failed reminders** in **Customer Engagement → Abandoned Checkout → Reminders & discount**.
+  </Accordion>
+  <Accordion title="'Not retried — this failure will not go away on its own'">
+    The message cannot be delivered to that number, for example because the number is invalid. Retrying would not help.
+  </Accordion>
+  <Accordion title="'Retry cancelled'">
+    The cart was recovered, or messaging is paused for your store. Check your wallet balance.
+  </Accordion>
+  <Accordion title="I cannot find a message">
+    Choose a longer period, and check the channel filter is set to **All channels**.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,72 @@
+---
+title: "Dashboard analytics"
+sidebarTitle: "Dashboard analytics"
+description: "Read your checkout performance: revenue, conversion rate, the checkout funnel, payment choice and where orders come from."
+icon: "chart-simple"
+---
+
+The **Dashboard** is the first page you see. It shows how your checkout is performing.
+
+## Choose a period
+
+Use the toggle at the top right: **24h**, **7d**, **14d** or **30d**. The page opens on **24h**.
+
+<Frame>
+  <img src="/images/dashboard/dashboard-analytics.jpg" alt="RabbitPay Dashboard page showing revenue, total orders, conversion rate, prepaid, COD and abandoned cart cards" />
+</Frame>
+
+## The numbers at the top
+
+| Card | What it means |
+| --- | --- |
+| **GMV (revenue)** | Total value of orders placed in the period. |
+| **Total orders** | Number of orders. |
+| **Avg order value** | Revenue divided by orders. |
+| **Conversion rate** | Orders divided by checkouts opened. The card shows both numbers. |
+| **Prepaid orders**, **COD orders**, **Partial orders** | How many orders used each payment type, and their share of all orders. |
+| **Abandoned carts** | Checkouts that were started but not completed. |
+
+## Checkout funnel
+
+Shows how many shoppers reached each step: **Phone entered → Verified → Address added → Reached payment → Order placed**.
+
+A big drop between two steps tells you where to look:
+
+| Drop after | What to check |
+| --- | --- |
+| Phone entered | OTP delivery. Check your wallet balance and consider the WhatsApp OTP option. |
+| Verified | The address step. Check [Address settings](/checkout/address-settings). |
+| Address added | Shipping charges. Check [Shipping rates](/shipping/shipping-rates). |
+| Reached payment | Payment options, COD fee and discounts. Check [RTO Suite](/rto-suite/overview). |
+
+## Payment choice
+
+Shows the payment method shoppers last picked at the payment step (COD, Prepaid or Partial) and how many of them went on to order.
+
+## Where orders come from
+
+Shows orders by source, with their share and revenue. Sources include Instagram, Facebook, Meta ads, Google, WhatsApp, Email, Abandoned cart link, and Direct.
+
+The source is worked out from the UTM tags, ad click IDs and referrer of the visit that placed the order. **Direct / no tracking** means the visit had none of these.
+
+## Orders over time
+
+A chart of orders by day. On **24h** it asks you to pick **7d**, **14d** or **30d** to see the trend.
+
+## Messaging spend by category
+
+A chart of what you spent on SMS, WhatsApp, OTPs, abandoned-cart reminders and transaction fees in the period.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="'No checkouts in this period yet'">
+    No shopper opened the checkout in the period. Choose a longer period.
+  </Accordion>
+  <Accordion title="Most orders show as 'Direct / no tracking'">
+    Your ad and campaign links do not carry UTM tags. Add UTM tags to your links so the source can be detected.
+  </Accordion>
+  <Accordion title="'Couldn't load dashboard data'">
+    Reload the page. If it keeps happening, contact support.
+  </Accordion>
+</AccordionGroup>

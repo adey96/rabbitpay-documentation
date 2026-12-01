@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "name": "RabbitPay Documentation",
+  "name": "RabbitPay Help Center",
   "theme": "mint",
   "colors": {
     "primary": "#196bf5",
@@ -8,109 +8,157 @@
     "dark": "#0B4FC2"
   },
   "navigation": {
-    "tabs": [
+    "groups": [
       {
-        "tab": "Documentation",
-        "groups": [
+        "group": "Getting started",
+        "icon": "rocket",
+        "pages": [
+          "getting-started/introduction",
+          "getting-started/quick-start",
+          "getting-started/installation",
+          "getting-started/shopify-integration",
+          "getting-started/one-click-checkout",
+          "checkout/checkout-type"
+        ]
+      },
+      {
+        "group": "Checkout",
+        "icon": "mobile-screen",
+        "pages": [
+          "product/checkout-flow",
+          "product/otp-verification",
+          "checkout/customization-general",
+          "checkout/address-settings",
+          "checkout/payment-step",
+          "dashboard-handbook/payment-option-priority",
+          "checkout/buy-it-now-button",
+          "checkout/exit-feedback"
+        ]
+      },
+      {
+        "group": "Payments",
+        "icon": "credit-card",
+        "pages": [
+          "payments/connect-a-gateway",
           {
-            "group": "Getting Started",
+            "group": "Razorpay",
             "pages": [
-              "getting-started/introduction",
-              "getting-started/quick-start",
-              "getting-started/installation",
-              "getting-started/shopify-integration",
-              "getting-started/one-click-checkout"
+              "integrations/razorpay/generate-api-token",
+              "integrations/razorpay/configure-webhook",
+              "integrations/razorpay/generate-qr-code"
             ]
           },
+          "product/upi-qr-payments"
+        ]
+      },
+      {
+        "group": "COD, prepaid and RTO",
+        "icon": "shield-halved",
+        "pages": [
+          "rto-suite/overview",
+          "rto-suite/setup",
           {
-            "group": "Integrations",
+            "group": "How-to guides",
             "pages": [
               "integrations/partial-payments",
               "integrations/how-to-set-up-cod-fees",
               "integrations/prepaid-discount",
-              {
-                "group": "Razorpay Integration",
-                "icon": "credit-card",
-                "pages": [
-                  "integrations/razorpay/generate-api-token",
-                  "integrations/razorpay/configure-webhook",
-                  "integrations/razorpay/generate-qr-code"
-                ]
-              },
-              {
-                "group": "Meta Pixel Integration",
-                "icon": "meta",
-                "pages": [
-                  "integrations/meta-pixel/generate-access-token"
-                ]
-              },
-              "integrations/zipcode-restrictions",
-              "integrations/convert-cod-to-prepaid",
               "integrations/payment-rules-by-cart-value",
               "integrations/disable-cod-for-products",
-              {
-                "group": "abandoned-cart",
-                "pages": [
-                  "integrations/abandoned-cart-recovery",
-                  "integrations/abandoned-cart-recovery/create-cart"
-                ]
-              },
-              "integrations/google-ads-ga4-integration"
+              "integrations/zipcode-restrictions",
+              "integrations/convert-cod-to-prepaid"
             ]
           },
           {
-            "group": "Product",
+            "group": "Payment rules",
             "pages": [
-              "product/checkout-flow",
-              "product/order-management",
-              "product/otp-verification",
-              "product/upi-qr-payments"
+              "rto-suite/manage-rules",
+              "rto-suite/rule-order",
+              "rto-suite/amount-types",
+              "rto-suite/full-payment",
+              "rto-suite/partial-payment",
+              "rto-suite/cod-rule",
+              "rto-suite/cod-fee",
+              "rto-suite/discounts",
+              "rto-suite/shipping",
+              "rto-suite/payment-methods"
             ]
           },
           {
-            "group": "Support",
+            "group": "Limits and restrictions",
             "pages": [
-              "support/faqs",
-              "support/contact-us"
+              "rto-suite/cart-value",
+              "rto-suite/products",
+              "rto-suite/collections",
+              "rto-suite/pincodes",
+              "rto-suite/phone-numbers",
+              "rto-suite/cod-availability"
             ]
-          }
+          },
+          "rto-suite/risk-engine",
+          "rto-suite/orders-reporting",
+          "rto-suite/troubleshooting"
         ]
       },
       {
-        "tab": "Dashboard Handbook",
+        "group": "Orders and recovery",
+        "icon": "cart-shopping",
         "pages": [
-          {
-            "group": "Dashboard Handbook",
-            "pages": [
-              "dashboard-handbook/overview",
-              "dashboard-handbook/add-gst-in",
-              "dashboard-handbook/payment-option-priority"
-            ]
-          }
+          "product/order-management",
+          "integrations/abandoned-cart-recovery",
+          "integrations/abandoned-cart-recovery/create-cart"
         ]
       },
       {
-        "tab": "API Reference",
-        "groups": [
-          {
-            "group": "API",
-            "pages": [
-              "api/authentication",
-              "api/api-reference",
-              "api/webhooks"
-            ]
-          }
+        "group": "Offers",
+        "icon": "gift",
+        "pages": [
+          "offers/upsell",
+          "offers/free-gift",
+          "offers/discounts",
+          "offers/gift-cards"
         ]
       },
       {
-        "tab": "Changelog",
-        "groups": [
-          {
-            "group": "Changelog",
-            "pages": [
-              "support/changelog"
-            ]
-          }
+        "group": "Notifications",
+        "icon": "comment-dots",
+        "pages": [
+          "notifications/customer-notifications"
+        ]
+      },
+      {
+        "group": "Shipping",
+        "icon": "truck",
+        "pages": [
+          "shipping/shipping-rates"
+        ]
+      },
+      {
+        "group": "Marketing and analytics",
+        "icon": "chart-line",
+        "pages": [
+          "analytics/dashboard",
+          "integrations/meta-pixel/generate-access-token",
+          "integrations/google-ads-ga4-integration"
+        ]
+      },
+      {
+        "group": "Account and billing",
+        "icon": "building",
+        "pages": [
+          "account/wallet",
+          "account/billing-statements",
+          "account/logs",
+          "dashboard-handbook/add-gst-in",
+          "account/team-members"
+        ]
+      },
+      {
+        "group": "Help",
+        "icon": "life-ring",
+        "pages": [
+          "support/faqs",
+          "support/contact-us"
         ]
       }
     ]
@@ -135,7 +183,7 @@
       "linkedin": "https://linkedin.com/company/rabbitpay"
     }
   },
-  "description": "Developer documentation for RabbitPay — the 1-Click Checkout platform for Shopify merchants.",
+  "description": "Guides for setting up and running RabbitPay checkout on your Shopify store.",
   "logo": {
     "light": "/images/rabbitpay-logo@3x.png",
     "dark": "https://cdn.shopify.com/s/files/1/1000/8018/9762/files/rabbitpay-white-logo-no-bg.svg?v=1784539339"
@@ -149,13 +197,13 @@
     "decoration": "gradient"
   },
   "search": {
-    "prompt": "Search RabbitPay docs..."
+    "prompt": "Search the Help Center..."
   },
   "seo": {
     "metatags": {
-      "og:title": "RabbitPay Documentation",
-      "og:description": "1-Click Checkout for Shopify. APIs, SDKs, webhooks, and integration guides.",
-      "og:site_name": "RabbitPay Docs"
+      "og:title": "RabbitPay Help Center",
+      "og:description": "Step-by-step guides for RabbitPay checkout: payments, COD and RTO, offers, notifications and more.",
+      "og:site_name": "RabbitPay Help Center"
     },
     "indexing": "navigable"
   },
